@@ -8,18 +8,22 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class BaseClass {
 	public static WebDriver driver;
 	public static Robot r;
+	public static Actions a;
+	
 	public static WebDriver browserLaunch(String name) {
 		if(name.equals("chrome")) {
 			WebDriverManager.chromedriver().setup();
@@ -70,6 +74,31 @@ public class BaseClass {
 	public static void pass(WebElement w,String value) {
 		w.sendKeys(value);
 	}
+	public WebElement SearchBarSelect() throws AWTException {
+		r=new Robot();
+		r.keyPress(KeyEvent.VK_CONTROL);
+		r.keyPress(KeyEvent.VK_A);
+		r.keyPress(KeyEvent.VK_DELETE);
+		r.keyRelease(KeyEvent.VK_DELETE);
+		r.keyRelease(KeyEvent.VK_A);
+		r.keyRelease(KeyEvent.VK_CONTROL);
+		
+		return SearchBarSelect();
+	}
+	public WebElement Searchbarclick() {
+		WebElement element=driver.findElement(By.xpath("//input[@class='inline-search-input active']"));
+		a.moveToElement(element).click().perform();
+		return Searchbarclick();
+		
+	}
+	
+	public WebElement Category() {
+		WebElement element=driver.findElement(By.xpath("//button[@aria-haspopup='menu']"));
+//		element.click();
+		return Category();
+		
+	}
+	
 	
 
 }

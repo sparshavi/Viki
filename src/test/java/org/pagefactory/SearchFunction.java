@@ -21,7 +21,7 @@ public class SearchFunction extends LoginFunction{
 		}
 		//searching the Content
 		SearchWebPage ww=new SearchWebPage();
-		ww.Srarchicon().click();
+		ww.Searchicon().click();
 		ww.SearchBar().sendKeys("Study Group");
 		try {
 			enter();

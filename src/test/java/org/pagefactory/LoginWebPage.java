@@ -1,5 +1,16 @@
 package org.pagefactory;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -41,8 +52,7 @@ public class LoginWebPage extends BaseClass{
 	
 	public WebElement mail() {
 		return mail;
-		
-		
+				
 	}
 	
 	public WebElement username() {
@@ -60,6 +70,45 @@ public class LoginWebPage extends BaseClass{
 		return password;
 	}
 	
+	
+	//Data Driven Framework coding start here
+	
+	public static String excelRead(String filepath,String sheetName,int row,int column) throws IOException {
+		File f=new File(filepath);
+		    FileInputStream fs = new FileInputStream(filepath);
+		    Workbook w = new XSSFWorkbook(fs);
+		    Sheet ss = w.getSheet("Sheet1");
+		    DataFormatter df = new DataFormatter(); 
+		    String value = df.formatCellValue(ss.getRow(row).getCell(column));
+		    w.close(); 
+		    return value; 
+		    
+		
+	}
+
+	public void logindata() throws IOException {
+		// TODO Auto-generated method stub
+		String path="C:\\Users\\krish\\eclipse-workspace\\Maventhing\\src\\test\\resources\\DataExcel\\Mail.xlsx";
+		username().sendKeys(excelRead("C:\\Users\\krish\\eclipse-workspace\\Maventhing\\src\\test\\resources\\DataExcel\\Mail.xlsx","sheet 1",1,0));
+		password().sendKeys(excelRead("C:\\Users\\krish\\eclipse-workspace\\Maventhing\\src\\test\\resources\\DataExcel\\Mail.xlsx","sheet 1",1,1));
+//		driver.navigate().refresh();
+	    System.out.println("1.LOG-001");
+	    System.out.println("To verify user login with valid viki credentials");
+	    System.out.println("");
+
+	    System.out.println("2.LOG-002");
+	    System.out.println("To verify user login with incorrect password");
+	    System.out.println("");
+
+	    System.out.println("3.LOG-003");
+	    System.out.println("To verify user login with incorrect Username");
+	    System.out.println("");
+
+	    System.out.println("4.LOG-004");
+	    System.out.println("To verify user with their Incorrect username, password");
+
+
+	}
 	
 
 }

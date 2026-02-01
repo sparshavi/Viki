@@ -32,9 +32,13 @@ public class SearchandLogin extends BaseClass{
 		WebElement password=driver.findElement(By.xpath("//input[@type='password']"));
 		pass(password,"Jsparshavi18@");
 		
+		
+		
 //		Thread.sleep(2000);
 		driver.findElement(By.xpath("//button[@class='Button__ButtonComponent-fzg21e-0 iAroFi btn sc-e94c8a0e-9 sc-5beebd15-2 eaaQUN ijOWvS']")).click();
 //		quit();
+		
+		
 
 	}
  

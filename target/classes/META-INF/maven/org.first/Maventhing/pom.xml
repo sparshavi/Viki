@@ -23,5 +23,27 @@
     <artifactId>commons-io</artifactId>
     <version>2.21.0</version>
 </dependency>
+  	<dependency>
+  		<groupId>org.project.maven</groupId>
+  		<artifactId>AllElements</artifactId>
+  		<version>0.0.1-SNAPSHOT</version>
+  	</dependency>
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi</artifactId>
+    <version>5.2.3</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi-ooxml</artifactId>
+    <version>5.2.3</version>
+</dependency>
+<!-- https://mvnrepository.com/artifact/org.testng/testng -->
+<dependency>
+    <groupId>org.testng</groupId>
+    <artifactId>testng</artifactId>
+    <version>7.11.0</version>
+    <scope>test</scope>
+</dependency>
   </dependencies>
 </project>
