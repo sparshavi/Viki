@@ -12,6 +12,7 @@
         <methods>
           <include name="SEARCH002"/>
           <include name="waits"/>
+          <include name="SEARCH001"/>
           <include name="Browserlaunch"/>
         </methods>
       </class> <!-- org.testng.SearchingFunctionNg -->

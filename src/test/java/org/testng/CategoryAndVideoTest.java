@@ -132,6 +132,6 @@ public class CategoryAndVideoTest extends BaseClass {
 
 
 
-//l.username().sendKeys("jsparshavi@gmail.com");
-//l.password().sendKeys("Jsparshavi18@");
+//l.username().sendKeys("sparshahema18@gmail.com");
+//l.password().sendKeys("hemasparsha18@");
 
